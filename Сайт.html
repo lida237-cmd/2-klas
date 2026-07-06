@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Класний куточок онлайн</title>
+    <style>
+        /* Основні стилі та колірна гама */
+        :root {
+            --primary-color: #4a90e2; /* М'який синій */
+            --secondary-color: #6ed3cf; /* Ментоловий */
+            --accent-color: #ffb347; /* Сонячно-жовтий */
+            --text-color: #2c3e50;
+            --bg-color: #f7f9fc;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Nunito', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Шапка сайту */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.15);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Навігація */
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: -20px auto 30px auto;
+            max-width: 900px;
+            padding: 0 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            background: var(--card-bg);
+            color: var(--primary-color);
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background: var(--accent-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Головний контейнер */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Секції */
+        section {
+            margin-bottom: 40px;
+            scroll-margin-top: 20px;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            border-left: 5px solid var(--accent-color);
+            padding-left: 10px;
+            font-size: 1.8rem;
+        }
+
+        /* Сітка для карток (Завдання, Безпека тощо) */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.02);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            margin-bottom: 12px;
+            color: var(--text-color);
+        }
+
+        /* Кнопки в картках */
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #357abd;
+        }
+
+        .btn-warning {
+            background-color: #e74c3c;
+        }
+        .btn-warning:hover {
+            background-color: #c0392b;
+        }
+
+        /* Вітальний блок про вчителя */
+        .about-block {
+            display: flex;
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            gap: 30px;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .about-img {
+            width: 150px;
+            height: 150px;
+            background: #ddd;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            border: 4px solid var(--secondary-color);
+        }
+
+        /* Підвал */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            font-size: 0.9rem;
+        }
+
+        /* Адаптивність для мобільних */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2rem; }
+            .about-block { flex-direction: column; text-align: center; }
+            nav { gap: 10px; }
+            nav a { padding: 10px 18px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка сайту -->
+    <header>
+        <h1>Вітаємо у нашому класі!</h1>
+        <p>Простір для навчання, творчості та безпечного зростання</p>
+    </header>
+
+    <!-- Навігаційне меню -->
+    <nav>
+        <a href="#about">Про мене</a>
+        <a href="#tasks">Завдання</a>
+        <a href="#safety">Безпека</a>
+        <a href="#parents">Батькам</a>
+    </nav>
+
+    <!-- Основний контент -->
+    <div class="container">
+
+        <!-- Секція: Про вчителя -->
+        <section id="about">
+            <h2>Давайте знайомитися!</h2>
+            <div class="about-block">
+                <!-- Замість емодзі 👩‍🏫 сюди можна вставити фото: <img src="фото.jpg" class="about-img"> -->
+                <div class="about-img">👩‍🏫</div>
+                <div>
+                    <h3>Твій учитель</h3>
+                    <p>Привіт, мої любі учні та шановні батьки! Рада вітати вас на нашому класному сайті. Тут ви знайдете актуальні навчальні завдання, корисні посилання для інтерактивних уроків та важливі оголошення. Наша мета — вчитися з усмішкою та відкривати світ безпечно й цікаво!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секція: Навчальні завдання -->
+        <section id="tasks">
+            <h2>Дистанційне навчання</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>ЗАВДАННЯ 1</h3>
+                    <p>Цікава математика: тренуємо логіку та рахунок. Перегляньте коротке відео та виконайте інтерактивну вправу.</p>
+                    <a href="#" class="btn">Відкрити завдання</a>
+                </div>
+                <div class="card">
+                    <h3>ЗАВДАННЯ 2</h3>
+                    <p>Українська мова: подорож у країну букв. Читаємо разом оповідання та виконуємо тест.</p>
+                    <a href="#" class="btn">Відкрити завдання</a>
+                </div>
+                <div class="card">
+                    <h3>Я досліджую світ</h3>
+                    <p>Творчий проект "Моя планета". Інструкція до виконання онлайн-малюнка або виробу своїми руками.</p>
+                    <a href="#" class="btn">Перейти</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секція: Безпека (Важливо!) -->
+        <section id="safety">
+            <h2>Куточок безпеки</h2>
+            <div class="grid">
+                <div class="card" style="border-top: 4px solid #e74c3c;">
+                    <h3>Мінна безпека</h3>
+                    <p>Важливий чек-лист та правила поведінки при виявленні невідомих чи підозрілих предметів. Повторіть разом із дітьми!</p>
+                    <a href="#" class="btn btn-warning">Переглянути правила</a>
+                </div>
+                <div class="card" style="border-top: 4px solid var(--accent-color);">
+                    <h3>Повітряна тривога</h3>
+                    <p>Алгоритм дій під час сигналу тривоги. Нагадування про правила безпечного перебування в укритті.</p>
+                    <a href="#" class="btn">Пам'ятка учня</a>
+                </div>
+                <div class="card" style="border-top: 4px solid var(--secondary-color);">
+                    <h3>Безпечний Інтернет</h3>
+                    <p>Прості поради для найменших: як правильно та безпечно користуватися комп'ютером, планшетом та грати в онлайн-ігри.</p>
+                    <a href="#" class="btn">Читати поради</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секція: Для батьків -->
+        <section id="parents">
+            <h2>Інформація для батьків</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Оголошення та розклад</h3>
+                    <p>Актуальний розклад онлайн-зустрічей (Zoom/Teams), консультацій та важливі новини нашого класу.</p>
+                    <a href="#" class="btn">Дивитися розклад</a>
+                </div>
+                <div class="card">
+                    <h3>Поради психолога</h3>
+                    <p>Як підтримати дитину під час дистанційного навчання, зберегти фокус уваги та налагодити комфортний режим дня.</p>
+                    <a href="#" class="btn">Дізнатися більше</a>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Підвал сайту -->
+    <footer>
+        <p>&copy; 2026 Персональний сайт вчителя початкових класів. Разом до нових знань!</p>
+    </footer>
+
+</body>
+</html>
